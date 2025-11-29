@@ -1,4 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
+// import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
 
@@ -7,7 +7,7 @@ class AuthService {
   factory AuthService() => _instance;
   AuthService._internal();
 
-  final firebase_auth.FirebaseAuth _auth = firebase_auth.FirebaseAuth.instance;
+  // final firebase_auth.FirebaseAuth _auth = firebase_auth.FirebaseAuth.instance;
   User? _currentUser;
 
   User? get currentUser => _currentUser;
@@ -37,23 +37,12 @@ class AuthService {
     String? phone,
   }) async {
     try {
-      // Firebase Authentication
-      final credential = await _auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
-      final firebaseUser = credential.user;
-      if (firebaseUser == null) {
-        throw Exception('Failed to create user');
-      }
-
-      // Update display name
-      await firebaseUser.updateDisplayName(name);
-
-      // Create user object
+      // Simulate Firebase Authentication
+      await Future.delayed(const Duration(seconds: 1));
+      
+      // Create user object with generated ID
       final user = User(
-        id: firebaseUser.uid,
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
         name: name,
         email: email,
         phone: phone,
@@ -64,8 +53,6 @@ class AuthService {
       _currentUser = user;
 
       return user;
-    } on firebase_auth.FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
     } catch (e) {
       throw Exception('Sign up failed: $e');
     }
@@ -77,29 +64,19 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
-      final firebaseUser = credential.user;
-      if (firebaseUser == null) {
-        throw Exception('Failed to sign in');
-      }
-
+      // Simulate Firebase Authentication
+      await Future.delayed(const Duration(seconds: 1));
+      
       final user = User(
-        id: firebaseUser.uid,
-        name: firebaseUser.displayName ?? '',
-        email: firebaseUser.email ?? email,
-        phone: firebaseUser.phoneNumber,
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        name: email.split('@')[0].toUpperCase(),
+        email: email,
       );
 
       await _saveUserToLocalStorage(user);
       _currentUser = user;
 
       return user;
-    } on firebase_auth.FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
     } catch (e) {
       throw Exception('Sign in failed: $e');
     }
@@ -108,7 +85,7 @@ class AuthService {
   // Sign out
   Future<void> signOut() async {
     try {
-      await _auth.signOut();
+      // await _auth.signOut();
       await _clearUserFromLocalStorage();
       _currentUser = null;
     } catch (e) {
@@ -119,9 +96,8 @@ class AuthService {
   // Reset password
   Future<void> resetPassword(String email) async {
     try {
-      await _auth.sendPasswordResetEmail(email: email);
-    } on firebase_auth.FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
+      // await _auth.sendPasswordResetEmail(email: email);
+      await Future.delayed(const Duration(milliseconds: 500));
     } catch (e) {
       throw Exception('Password reset failed: $e');
     }
@@ -177,25 +153,15 @@ class AuthService {
     await prefs.remove('userAddress');
   }
 
-  // Handle Firebase Auth exceptions
-  String _handleAuthException(firebase_auth.FirebaseAuthException e) {
-    switch (e.code) {
-      case 'weak-password':
-        return 'The password is too weak';
-      case 'email-already-in-use':
-        return 'An account already exists for this email';
-      case 'user-not-found':
-        return 'No user found with this email';
-      case 'wrong-password':
-        return 'Wrong password provided';
-      case 'invalid-email':
-        return 'The email address is not valid';
-      case 'user-disabled':
-        return 'This account has been disabled';
-      case 'too-many-requests':
-        return 'Too many attempts. Please try again later';
-      default:
-        return 'Authentication failed: ${e.message}';
-    }
-  }
+  // Handle Firebase Auth exceptions (Disabled - Firebase not configured)
+  // String _handleAuthException(firebase_auth.FirebaseAuthException e) {
+  //   switch (e.code) {
+  //     case 'weak-password':
+  //       return 'The password is too weak';
+  //     case 'email-already-in-use':
+  //       return 'An account already exists for this email';
+  //     default:
+  //       return 'Authentication failed: ${e.message}';
+  //   }
+  // }
 }

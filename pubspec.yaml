@@ -42,11 +42,11 @@ dependencies:
   http: ^1.2.0
   dio: ^5.4.0
   
-  # Firebase
-  firebase_core: ^2.24.2
-  firebase_auth: ^4.16.0
-  firebase_messaging: ^14.7.10
-  flutter_local_notifications: ^17.0.0
+  # Firebase (Optional - uncomment after adding google-services.json)
+  # firebase_core: ^2.24.2
+  # firebase_auth: ^4.16.0
+  # firebase_messaging: ^14.7.10
+  # flutter_local_notifications: ^17.0.0
   
   # Google Maps
   google_maps_flutter: ^2.5.3

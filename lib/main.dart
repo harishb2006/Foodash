@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:firebase_core/firebase_core.dart';
+// import 'package:firebase_core/firebase_core.dart';
 import 'providers/cart_provider.dart';
 import 'providers/restaurant_provider.dart';
 import 'providers/auth_provider.dart';
@@ -13,16 +13,17 @@ import 'utils/constants.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Firebase (Optional - needs google-services.json)
-  try {
-    await Firebase.initializeApp();
-  } catch (e) {
-    debugPrint('Firebase initialization failed: $e');
-  }
+  // Initialize Firebase (Optional - uncomment after adding google-services.json)
+  // try {
+  //   await Firebase.initializeApp();
+  // } catch (e) {
+  //   debugPrint('Firebase initialization failed: $e');
+  // }
 
   // Initialize services
   PaymentService().initialize();
   
+  // Initialize notifications (Optional - needs Firebase)
   try {
     await NotificationService().initialize();
   } catch (e) {
